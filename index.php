@@ -117,7 +117,6 @@
         </div>
     <?php endif; ?>
 
-    <!-- Main content -->
     <div class="container py-4">
 
         <!-- Add Student button above the table -->
@@ -125,7 +124,6 @@
             <a href="add.php" class="btn btn-sm">+ Add Student</a>
         </div>
 
-        <!-- TABLE PANEL -->
         <div class="panel-blue">
             <div class="panel-title">Student Records Table</div>
             <div class="table-responsive mt-2">
@@ -141,7 +139,7 @@
                     </thead>
                     <tbody>
                         <?php
-                        // Include DB connection and fetch all student records (READ)
+                        // Include DB connection and fetch all student records 
                         include 'config.php';
                         $result = $conn->query("SELECT * FROM students");
 
@@ -154,12 +152,10 @@
                                     <td><?= htmlspecialchars($row['course']) ?></td>
                                     <td><?= htmlspecialchars($row['email']) ?></td>
                                     <td>
-                                        <!-- EDIT: goes to edit.php with student ID -->
+                                        
                                         <a href="edit.php?id=<?= $row['id'] ?>" class="btn-edit">Edit</a>
-                                        <!-- DELETE: confirms then sends ID to delete.php -->
-                                        <a href="delete.php?id=<?= $row['id'] ?>"
-                                            class="btn-delete"
-                                            onclick="return confirm('Delete this student?')">Delete</a>
+                                        
+                                        <a href="delete.php?id=<?= $row['id'] ?>"class="btn-delete" onclick="return confirm('Delete this student?')">Delete</a>
                                     </td>
                                 </tr>
                             <?php

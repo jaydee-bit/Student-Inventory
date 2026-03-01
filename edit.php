@@ -89,58 +89,41 @@
         <div class="col-12 mx-auto col-md-5 col-lg-4">
             <div class="panel-blue">
                 <div class="panel-title">Edit Student</div>
+                    <?php
+                    include 'config.php';
+                    $id = (int)$_GET['id'];
+                    $res = $conn->query("SELECT * FROM students WHERE id=$id");
+                    $student = $res->fetch_assoc();
 
-                <?php
-                // STEP 6: Load the student's current data to pre-fill the form
-                include 'config.php';
-                $id = (int)$_GET['id'];
-                $res = $conn->query("SELECT * FROM students WHERE id=$id");
-                $student = $res->fetch_assoc();
-
-                // Redirect if student ID doesn't exist
-                if (!$student) {
-                    header("Location: index.php?msg=Student not found.&type=delete");
-                    exit();
-                }
-                ?>
-
-                <!-- EDIT FORM: pre-filled with student data, sends to update.php -->
-                <form method="POST" action="update.php">
-
-                    <!-- Hidden field passes student ID to update.php -->
-                    <input type="hidden" name="id" value="<?= $student['id'] ?>">
-
-                    <!-- NAME: pre-filled -->
-                    <div class="mb-3">
-                        <label class="form-label-custom">Name:</label>
-                        <input type="text" name="name" class="input-custom"
-                               placeholder="Name"
-                               value="<?= htmlspecialchars($student['name']) ?>" required>
-                    </div>
-
-                    <!-- COURSE: pre-filled -->
-                    <div class="mb-3">
-                        <label class="form-label-custom">Course:</label>
-                        <input type="text" name="course" class="input-custom"
-                               placeholder="Course"
-                               value="<?= htmlspecialchars($student['course']) ?>" required>
-                    </div>
-
-                    <!-- EMAIL: pre-filled -->
-                    <div class="mb-3">
-                        <label class="form-label-custom">Email:</label>
-                        <input type="email" name="email" class="input-custom"
-                               placeholder="Email"
-                               value="<?= htmlspecialchars($student['email']) ?>" required>
-                    </div>
-
-                    <!-- SUBMIT: saves updated data to the database -->
-                    <button type="submit" class="btn-submit mt-1">Update Student</button>
-
-                </form>
-
-                <!-- Cancel returns to index.php without saving changes -->
-                <a href="index.php" class="btn-cancel">Cancel</a>
+                    if (!$student) {
+                        header("Location: index.php?msg=Student not found.&type=delete");
+                        exit();
+                    }
+                    ?>
+                    <form method="POST" action="update.php">
+                        <input type="hidden" name="id" value="<?= $student['id'] ?>">
+                        >
+                        <div class="mb-3">
+                            <label class="form-label-custom">Name:</label>
+                            <input type="text" name="name" class="input-custom"
+                                placeholder="Name"
+                                value="<?= htmlspecialchars($student['name']) ?>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Course:</label>
+                            <input type="text" name="course" class="input-custom"
+                                placeholder="Course"
+                                value="<?= htmlspecialchars($student['course']) ?>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Email:</label>
+                            <input type="email" name="email" class="input-custom"
+                                placeholder="Email"
+                                value="<?= htmlspecialchars($student['email']) ?>" required>
+                        </div>
+                        <button type="submit" class="btn-submit mt-1">Update Student</button>
+                    </form>
+                    <a href="index.php" class="btn-cancel">Cancel</a>
             </div>
         </div>
     </div>

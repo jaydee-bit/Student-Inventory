@@ -94,34 +94,21 @@
             <div class="col-12 mx-auto col-md-5 col-lg-4">
                 <div class="panel-blue">
                     <div class="panel-title">Student Form</div>
-
-                    <!-- ADD FORM: sends data via POST to insert.php -->
                     <form method="POST" action="insert.php">
-
-                        <!-- NAME -->
                         <div class="mb-3">
                             <label class="form-label-custom">Name:</label>
                             <input type="text" name="name" class="input-custom" placeholder="Name" required>
                         </div>
-
-                        <!-- COURSE -->
                         <div class="mb-3">
                             <label class="form-label-custom">Course:</label>
                             <input type="text" name="course" class="input-custom" placeholder="Course" required>
                         </div>
-
-                        <!-- EMAIL -->
                         <div class="mb-3">
                             <label class="form-label-custom">Email:</label>
                             <input type="email" name="email" class="input-custom" placeholder="Email" required>
                         </div>
-
-                        <!-- SUBMIT: saves new student to the database -->
                         <button type="submit" class="btn-submit mt-1">Add Student</button>
-
                     </form>
-
-                    <!-- Cancel returns to index.php without saving -->
                     <a href="index.php" class="btn-cancel">Cancel</a>
                 </div>
             </div>
